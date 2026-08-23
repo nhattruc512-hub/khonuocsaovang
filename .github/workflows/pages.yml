@@ -23,21 +23,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-      - name: Enable cloud sync
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-
-          p = Path('index.html')
-          s = p.read_text(encoding='utf-8')
-
-          # Keep exactly one cloud-sync script and use a version query to bust browser cache.
-          s = re.sub(r'\s*<script\s+src=["\']sync\.js(?:\?v=[^"\']*)?["\']></script>\s*', '\n', s)
-          tag = '<script src="sync.js?v=3"></script>'
-          s = s.replace('</body>', tag + '\n</body>')
-          p.write_text(s, encoding='utf-8')
-          PY
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload site
