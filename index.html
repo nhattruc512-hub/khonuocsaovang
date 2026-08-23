@@ -12,10 +12,10 @@
 <script>
 (async()=>{
   try{
-    const r=await fetch('./app.html?v=5',{cache:'no-store'});
+    const r=await fetch('./app.html?v=6',{cache:'no-store'});
     if(!r.ok) throw new Error('Không tải được ứng dụng');
     let html=await r.text();
-    const syncTag='<script src="sync.js?v=5"></'+'script>';
+    const syncTag='<script src="sync-v6.js?v=6"></'+'script>';
     html=html.replace('</body>',syncTag+'\n</body>');
     document.open();
     document.write(html);
